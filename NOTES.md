@@ -53,3 +53,24 @@ Filled in by Claude from the diffs above, not a prediction by the user.
 - `/code-review --comment` on `d3ffe5f`, first session: 3 findings. Two are pre-existing on `main` and resolved with a reason, to be filed as separate changes: a blank due date with an impossible invoice date rolls over in TypeScript, and the cutoff date is not checked (`2027-3-5` lists 13 invoices). One nit, that the reconcile test also passes on `main`: resolved with a note, and the test stays.
 - CI checks `checks` and `tests-unchanged` are green on `6b7d60e`.
 - Filled in by Claude from command output. Still to do: the fresh reviewer, and the replies in the PR threads.
+
+## How changes reach main (Chapter 15)
+- Every change arrives as a pull request. Nothing is pushed to `main`.
+- Each change that moves money, touches data, or changes a rule has a brief in `changes/`.
+- `REVIEW.md` sets the risk tiers. High-tier paths (due dates, the due list, `data/`, `.github/`, the check scripts, any policy flag) need a code owner's approval.
+- A reviewer AI does not count as an approval.
+
+## Required checks on main
+- `checks`: typecheck, Node tests, Python tests, and the Python check.
+- `tests-unchanged`: fails if an existing test is removed or edited without the `tests-changed` label, or if a test is switched off.
+- `no-secrets`: fails if a log or print call names a key, token, secret or password.
+- `ruleset`: `no-secrets` was not yet added to the required list on `main` because the write was refused. Add it on GitHub under Settings > Rules.
+
+## The weekend flag
+- `PAY_WEEKEND_RULE` is off by default. Off: 8 invoices, $19,229.53 on 2027-03-05. On: 10 invoices, $33,109.53.
+- The flag stays off until the controller decides it. Turning it on is a high-tier change.
+- Reverting the weekend commit on `main` restores 8 invoices with the flag on or off (rehearsed locally, not pushed).
+
+## Open items
+- `agent-speedup` (PR #4) was closed unmerged: it prints the API key in `src/ap-client.ts` line 14.
+- Review of the port: see `ports/ch15.md`. The second reviewer (OpenCode) has not run yet.
