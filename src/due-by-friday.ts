@@ -14,7 +14,7 @@ export function dueBy(
   invoicesCsv: string,
   vendorsCsv: string,
   cutoff: string,
-  { weekendRule = weekendRuleOn() }: DueOptions = {},
+  { weekendRule = false }: DueOptions = {},
 ): DueInvoice[] {
   const names: Record<string, string> = Object.fromEntries(rows(vendorsCsv).map(([id, name]) => [id, name]));
   return rows(invoicesCsv)
@@ -42,5 +42,6 @@ export function report(list: DueInvoice[]): string {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const cutoff = process.argv[2] ?? "2027-03-05";
-  console.log(report(dueBy(readData("invoices.csv"), readData("vendors.csv"), cutoff)));
+  const weekendRule = weekendRuleOn();
+  console.log(report(dueBy(readData("invoices.csv"), readData("vendors.csv"), cutoff, { weekendRule })));
 }
