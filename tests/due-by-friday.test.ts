@@ -26,3 +26,13 @@ test("Windows line endings give the same answer", () => {
   const crlf = readData("invoices.csv").replace(/\r?\n/g, "\r\n");
   assert.equal(dueBy(crlf, vendors, "2027-03-05").length, 8);
 });
+
+test("with the weekend rule on, 10 invoices and $33,109.53 are due by March 5", () => {
+  const list = dueBy(readData("invoices.csv"), vendors, "2027-03-05", { weekendRule: true });
+  assert.equal(list.length, 10);
+  assert.equal(list.reduce((s, r) => s + r.cents, 0), 3310953);
+});
+
+test("with the weekend rule off, the answer is unchanged", () => {
+  assert.equal(dueBy(readData("invoices.csv"), vendors, "2027-03-05", { weekendRule: false }).length, 8);
+});

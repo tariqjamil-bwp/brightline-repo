@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dueDate, parseTerms } from "../src/due-date.ts";
+import { dueDate, parseTerms, payBy } from "../src/due-date.ts";
 
 const cases: [string, string, string][] = [
   ["2026-10-23", "Net 15", "2026-11-07"],
@@ -22,3 +22,8 @@ for (const [invoiceDate, terms, expected] of cases) {
 test("unknown terms are refused", () => {
   assert.throws(() => parseTerms("Net 10"), /Unknown terms: Net 10/);
 });
+
+test("a Saturday is paid the Friday before", () => assert.equal(payBy("2026-11-07"), "2026-11-06"));
+test("a Sunday is paid the Friday before", () => assert.equal(payBy("2026-11-01"), "2026-10-30"));
+test("a Wednesday does not move", () => assert.equal(payBy("2026-11-04"), "2026-11-04"));
+test("a Saturday across a month end", () => assert.equal(payBy("2026-08-01"), "2026-07-31"));

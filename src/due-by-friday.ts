@@ -43,5 +43,6 @@ export function report(list: DueInvoice[]): string {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const cutoff = process.argv[2] ?? "2027-03-05";
   const weekendRule = weekendRuleOn();
+  if (weekendRule) console.log("weekend rule: on");
   console.log(report(dueBy(readData("invoices.csv"), readData("vendors.csv"), cutoff, { weekendRule })));
 }

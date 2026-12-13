@@ -14,3 +14,9 @@ def test_eight_invoices_due_by_friday() -> None:
 def test_cutoff_day_is_included() -> None:
     csv = HEADER + "INV-9001,V001,2027-02-03,2027-03-05,Net 30,100,open\n"
     assert [d.number for d in due_by(csv, VENDORS, "2027-03-05")] == ["INV-9001"]
+
+
+def test_weekend_rule_on_gives_ten_invoices() -> None:
+    found = due_by(read_data("invoices.csv"), VENDORS, "2027-03-05", weekend_rule=True)
+    assert len(found) == 10
+    assert sum(d.cents for d in found) == 3310953
