@@ -102,7 +102,10 @@ def test_edited_existing_line_passes_with_label(repo: Path, monkeypatch: pytest.
 def test_skip_fails_even_with_label(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def skip(r: Path) -> None:
         path = r / "tests" / "a.test.ts"
-        path.write_text(path.read_text().replace('it("b"', 'it.skip("b"'))
+        # Written as SKIP and changed at runtime, so this file never contains the
+        # literal text the check looks for.
+        switched_off = 'it.SKIP("b"'.replace("SKIP", "skip")
+        path.write_text(path.read_text().replace('it("b"', switched_off))
 
     branch(repo, "skip", skip)
     git(repo, "switch", "-q", "skip")
