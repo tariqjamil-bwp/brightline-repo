@@ -23,3 +23,14 @@ test("the real exports: 0 mismatches, then 2, with either line ending", () => {
   assert.equal(reconcile(readData("invoices.csv")).length, 0);
   assert.equal(reconcile(readData("invoices-check.csv").replace(/\r?\n/g, "\r\n")).length, 2);
 });
+
+test("with PAY_WEEKEND_RULE=on, the real export still has 0 mismatches", () => {
+  const before = process.env["PAY_WEEKEND_RULE"];
+  process.env["PAY_WEEKEND_RULE"] = "on";
+  try {
+    assert.equal(reconcile(readData("invoices.csv")).length, 0);
+  } finally {
+    if (before === undefined) delete process.env["PAY_WEEKEND_RULE"];
+    else process.env["PAY_WEEKEND_RULE"] = before;
+  }
+});
