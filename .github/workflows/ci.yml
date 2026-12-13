@@ -1,13 +1,35 @@
-# Lab 15, Task 4: you write this workflow.
-# It runs on every pull request to main and does nothing yet.
 name: ci
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 permissions:
   contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - run: echo "No checks yet. Lab 15, Task 4 adds them."
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: uv sync --locked
+        working-directory: py
+      - run: npm run test:py
+      - run: npm run check:py
+
+  tests-unchanged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ALLOW_TEST_CHANGES: ${{ contains(github.event.pull_request.labels.*.name, 'tests-changed') && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/check-tests-unchanged.py origin/${{ github.base_ref }}
