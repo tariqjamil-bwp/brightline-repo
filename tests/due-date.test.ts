@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dueDate, parseTerms, payBy } from "../src/due-date.ts";
+import { dueDate, parseTerms } from "../src/due-date.ts";
+import { payBy } from "../src/due-date.ts";
 
 const cases: [string, string, string][] = [
   ["2026-10-23", "Net 15", "2026-11-07"],

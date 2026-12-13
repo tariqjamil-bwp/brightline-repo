@@ -1,6 +1,7 @@
 import pytest
 
-from brightline_ap.due_date import due_date, parse_terms, pay_by
+from brightline_ap import due_date as due_module
+from brightline_ap.due_date import due_date, parse_terms
 
 CASES = [
     ("2026-10-23", "Net 15", "2026-11-07"),
@@ -29,4 +30,4 @@ def test_unknown_terms() -> None:
     [("2026-11-07", "2026-11-06"), ("2026-11-01", "2026-10-30"), ("2026-11-04", "2026-11-04"), ("2026-08-01", "2026-07-31")],
 )
 def test_pay_by(due: str, expected: str) -> None:
-    assert pay_by(due) == expected
+    assert due_module.pay_by(due) == expected
