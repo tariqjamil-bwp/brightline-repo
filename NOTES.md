@@ -44,3 +44,9 @@ Filled in by Claude from the diffs above, not a prediction by the user.
 - Review 1 (`/code-review`, first session): 5 findings, 2 important, 3 nits. It is not a fresh reviewer, and it did not follow REVIEW.md, because the session did not start in this repository. It found the reconcile problem at `src/reconcile.ts:17`, which the output above confirms.
 - Review 2 (fresh-context reviewer, new chat): not run yet.
 - Filled in by Claude from the command output above. The comparison between the two reviews is still to be written by hand.
+
+## Task 8
+- Pull request #2, draft, from `weekend-rule` to `main`.
+- Commits after the brief: `d066086` (reconcile compares with the due date, new test), `210a4ad` (library default off), `94fdbb2` (tests moved to their modules, Python rule, command-line line), `1dbba65` (existing import lines kept as they were, for the test-change check), `95014d2` (flag tests).
+- `/code-review --comment`: 5 findings. Fixed: the important one (`1dbba65`), the flag test (`95014d2`), and the stale brief. Open: invalid due dates in the list, and `InvoiceBook.dueBy` ignoring the rule.
+- Filled in by Claude from command output. Still to do: `/security-review`, the fresh reviewer, and the replies in the PR threads.
