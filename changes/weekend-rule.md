@@ -41,6 +41,10 @@ Drafted by Claude from command output. Checked against `weekend-rule` at `95014d
   - Nit, the handover documents are stale. **Fixed** by this brief and the NOTES.md update.
   - Nit, invalid dates in the due list. **Fixed** in `fa68dad`: a stated date that is not a real calendar date stops the run and names the invoice, in both languages, with the rule off or on. Tests added in both.
   - Nit, `InvoiceBook.dueBy` ignores the rule. **Resolved with a reason:** no script calls `InvoiceBook`. Only its own tests use it, and those run with the rule off. Passing the option through is left for the task that first uses it. Code unchanged.
+- **Review 1c, `/code-review --comment` on `d3ffe5f`, first session again:** 3 findings. Not the fresh reviewer.
+  - Pre-existing, a blank due date with an impossible invoice date (2027-02-31) rolls over in TypeScript, while Python raises. The code is on `main`, in `src/due-by-friday.ts`. **Resolved with a reason:** not caused by this branch. It gets its own change.
+  - Pre-existing, the cutoff date is not checked: `2027-3-5` lists 13 invoices, and `03/05/2027` lists none. Both languages, on `main`. **Resolved with a reason:** not caused by this branch. It is a payment-run risk, so it gets its own issue.
+  - Nit, the reconcile test with the flag on also passes on `main`, because the `d066086` reconcile change nets to zero against `main`. **Resolved with a reason:** the test stays as a guard against a future change that reads the flag in reconcile. The PR diff has no reconcile change, by design.
 - **Review 2, fresh-context reviewer:** not run yet.
 - **Security review, `/security-review`:** run on `d3ffe5f`. No findings. It checked input handling, injection, secrets, and data exposure. The only new input is the environment variable, which is trusted.
 - **Not run yet:** the fresh reviewer, in a new chat.

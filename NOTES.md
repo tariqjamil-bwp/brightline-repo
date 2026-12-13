@@ -50,4 +50,6 @@ Filled in by Claude from the diffs above, not a prediction by the user.
 - Commits after the brief: `d066086` (reconcile compares with the due date, new test), `210a4ad` (library default off), `94fdbb2` (tests moved to their modules, Python rule, command-line line), `1dbba65` (existing import lines kept as they were, for the test-change check), `95014d2` (flag tests).
 - `/code-review --comment`: 5 findings. Fixed: the important one (`1dbba65`), the flag test (`95014d2`), the stale brief, and the invalid due dates (`fa68dad`). Resolved with a reason: `InvoiceBook.dueBy` ignores the rule, because no script calls it and only its own tests use it, with the rule off.
 - `/security-review` on `d3ffe5f`: no findings.
-- Filled in by Claude from command output. Still to do: the fresh reviewer, the replies in the PR threads, and the CI checks on PR #2.
+- `/code-review --comment` on `d3ffe5f`, first session: 3 findings. Two are pre-existing on `main` and resolved with a reason, to be filed as separate changes: a blank due date with an impossible invoice date rolls over in TypeScript, and the cutoff date is not checked (`2027-3-5` lists 13 invoices). One nit, that the reconcile test also passes on `main`: resolved with a note, and the test stays.
+- CI checks `checks` and `tests-unchanged` are green on `6b7d60e`.
+- Filled in by Claude from command output. Still to do: the fresh reviewer, and the replies in the PR threads.
