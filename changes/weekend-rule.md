@@ -39,11 +39,11 @@ Drafted by Claude from command output. Checked against `weekend-rule` at `95014d
   - Important, the CI test-change check fails because two existing import lines were edited. **Fixed** in `1dbba65`. Checked against `origin/main`: OK.
   - Nit, the flag switch has no test. **Fixed** in `95014d2`, for both languages.
   - Nit, the handover documents are stale. **Fixed** by this brief and the NOTES.md update.
-  - Nit, invalid dates in the due list. **Open.** With the flag on, a date such as `03/05/2027` crashes TypeScript (RangeError) and a date such as `2027-02-31` rolls over, while Python raises an error. Decision needed: validate and report the row, or resolve with a reason.
-  - Nit, `InvoiceBook.dueBy` ignores the rule. **Open.** No script calls it today. Decision needed: pass the option through, or document that it is flag-off only.
+  - Nit, invalid dates in the due list. **Fixed** in `fa68dad`: a stated date that is not a real calendar date stops the run and names the invoice, in both languages, with the rule off or on. Tests added in both.
+  - Nit, `InvoiceBook.dueBy` ignores the rule. **Resolved with a reason:** no script calls `InvoiceBook`. Only its own tests use it, and those run with the rule off. Passing the option through is left for the task that first uses it. Code unchanged.
 - **Review 2, fresh-context reviewer:** not run yet.
 - **Security review, `/security-review`:** not run yet.
-- **Not tested:** the due list with a malformed date (the open finding above).
+- **Not run yet:** `/security-review`, and the fresh reviewer.
 
 ## Delivery
 - Merging does not change any due date while the flag is off.

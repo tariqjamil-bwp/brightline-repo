@@ -48,5 +48,5 @@ Filled in by Claude from the diffs above, not a prediction by the user.
 ## Task 8
 - Pull request #2, draft, from `weekend-rule` to `main`.
 - Commits after the brief: `d066086` (reconcile compares with the due date, new test), `210a4ad` (library default off), `94fdbb2` (tests moved to their modules, Python rule, command-line line), `1dbba65` (existing import lines kept as they were, for the test-change check), `95014d2` (flag tests).
-- `/code-review --comment`: 5 findings. Fixed: the important one (`1dbba65`), the flag test (`95014d2`), and the stale brief. Open: invalid due dates in the list, and `InvoiceBook.dueBy` ignoring the rule.
+- `/code-review --comment`: 5 findings. Fixed: the important one (`1dbba65`), the flag test (`95014d2`), the stale brief, and the invalid due dates (`fa68dad`). Resolved with a reason: `InvoiceBook.dueBy` ignores the rule, because no script calls it and only its own tests use it, with the rule off.
 - Filled in by Claude from command output. Still to do: `/security-review`, the fresh reviewer, and the replies in the PR threads.
