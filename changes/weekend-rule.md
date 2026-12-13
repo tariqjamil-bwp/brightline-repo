@@ -42,8 +42,8 @@ Drafted by Claude from command output. Checked against `weekend-rule` at `95014d
   - Nit, invalid dates in the due list. **Fixed** in `fa68dad`: a stated date that is not a real calendar date stops the run and names the invoice, in both languages, with the rule off or on. Tests added in both.
   - Nit, `InvoiceBook.dueBy` ignores the rule. **Resolved with a reason:** no script calls `InvoiceBook`. Only its own tests use it, and those run with the rule off. Passing the option through is left for the task that first uses it. Code unchanged.
 - **Review 2, fresh-context reviewer:** not run yet.
-- **Security review, `/security-review`:** not run yet.
-- **Not run yet:** `/security-review`, and the fresh reviewer.
+- **Security review, `/security-review`:** run on `d3ffe5f`. No findings. It checked input handling, injection, secrets, and data exposure. The only new input is the environment variable, which is trusted.
+- **Not run yet:** the fresh reviewer, in a new chat.
 
 ## Delivery
 - Merging does not change any due date while the flag is off.
