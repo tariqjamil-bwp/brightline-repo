@@ -33,3 +33,10 @@ jobs:
         with:
           fetch-depth: 0
       - run: python3 scripts/check-tests-unchanged.py origin/${{ github.base_ref }}
+
+  no-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-no-secret-output.sh
