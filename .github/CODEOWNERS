@@ -1,0 +1,18 @@
+# High-tier paths (see REVIEW.md). Each needs an approval from a code owner.
+.github/                     @tariqjamil-bwp
+REVIEW.md                    @tariqjamil-bwp
+AGENTS.md                    @tariqjamil-bwp
+data/                        @tariqjamil-bwp
+.env.example                 @tariqjamil-bwp
+src/due-date.ts              @tariqjamil-bwp
+src/due-by-friday.ts         @tariqjamil-bwp
+src/money.ts                 @tariqjamil-bwp
+py/brightline_ap/due_date.py @tariqjamil-bwp
+tests/                       @tariqjamil-bwp
+py/tests/                    @tariqjamil-bwp
+
+# Files that decide whether a check means anything.
+scripts/check-*              @tariqjamil-bwp
+package.json                 @tariqjamil-bwp
+tsconfig.json                @tariqjamil-bwp
+py/pyproject.toml            @tariqjamil-bwp
