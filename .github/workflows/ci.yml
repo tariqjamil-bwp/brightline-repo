@@ -32,4 +32,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: bash scripts/check-tests-unchanged.sh origin/${{ github.base_ref }}
+      - run: python3 scripts/check-tests-unchanged.py origin/${{ github.base_ref }}
