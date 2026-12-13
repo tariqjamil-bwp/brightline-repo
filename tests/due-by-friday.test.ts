@@ -36,3 +36,12 @@ test("with the weekend rule on, 10 invoices and $33,109.53 are due by March 5", 
 test("with the weekend rule off, the answer is unchanged", () => {
   assert.equal(dueBy(readData("invoices.csv"), vendors, "2027-03-05", { weekendRule: false }).length, 8);
 });
+
+test("a stated due date that is not a real date stops the run, with the rule off or on", () => {
+  const header = "invoice_number,vendor_id,invoice_date,due_date,terms,amount_cents,status\n";
+  for (const bad of ["03/05/2027", "2027-02-31"]) {
+    const csv = header + `INV-9003,V001,2027-02-03,${bad},Net 30,100,open\n`;
+    assert.throws(() => dueBy(csv, vendors, "2027-03-05"), new RegExp(`INV-9003 has a bad due date: ${bad.replace(/\//g, "\\/")}`));
+    assert.throws(() => dueBy(csv, vendors, "2027-03-05", { weekendRule: true }), /bad due date/);
+  }
+});

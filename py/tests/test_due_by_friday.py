@@ -35,3 +35,10 @@ def test_weekend_rule_on_gives_ten_invoices() -> None:
     found = due_by(read_data("invoices.csv"), VENDORS, "2027-03-05", weekend_rule=True)
     assert len(found) == 10
     assert sum(d.cents for d in found) == 3310953
+
+
+@pytest.mark.parametrize("bad", ["03/05/2027", "2027-02-31"])
+def test_bad_stated_due_date_stops_the_run(bad: str) -> None:
+    csv = HEADER + f"INV-9003,V001,2027-02-03,{bad},Net 30,100,open\n"
+    with pytest.raises(ValueError, match=f"INV-9003 has a bad due date: {bad}"):
+        due_by(csv, VENDORS, "2027-03-05")

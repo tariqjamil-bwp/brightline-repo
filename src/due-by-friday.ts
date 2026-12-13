@@ -10,6 +10,15 @@ export type DueInvoice = { due: string; number: string; vendor: string; cents: n
 
 export type DueOptions = { weekendRule?: boolean };
 
+// A stated due date must be a real calendar date, or the run stops and names the invoice.
+// Without this, 2027-02-31 would roll over to March 3, and 03/05/2027 would crash the weekend rule.
+function checkDate(stated: string, number: string): string {
+  const parsed = new Date(`${stated}T00:00:00Z`);
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(stated) && !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === stated;
+  if (!valid) throw new Error(`Invoice ${number} has a bad due date: ${stated}`);
+  return stated;
+}
+
 export function dueBy(
   invoicesCsv: string,
   vendorsCsv: string,
@@ -20,7 +29,7 @@ export function dueBy(
   return rows(invoicesCsv)
     .filter((r) => r[6] === "open")
     .map(([number = "", vendorId = "", invoiceDate = "", due = "", terms = "", cents = "0"]) => {
-      const stated = due || dueDate(invoiceDate, parseTerms(terms));
+      const stated = checkDate(due || dueDate(invoiceDate, parseTerms(terms)), number);
       return { stated, number, vendorId, cents };
     })
     .map(({ stated, number, vendorId, cents }) => ({
